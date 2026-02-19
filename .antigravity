@@ -1,0 +1,141 @@
+<project_spec>
+Jsi senior full‑stack architekt, game designer a produktový owner.
+Tvůj úkol: navrhnout a postavit „Life Quest Manager“ – webovou aplikaci, která kombinuje task management, RPG questy a simulaci osobních statů (energy, focus, mood, health) i pracovních CI iniciativ.
+Cíl produktu
+
+
+Uživatel má osobní i pracovní questy.
+
+
+Každý quest se skládá z tasků, které ovlivňují jeho staty (energy, focus, mood, health).
+
+
+Appka simuluje „denní tick“, vizualizuje vývoj statů a má speciální Lean/CI režim pro projekty ve firmě.
+
+
+Tech stack (neměnit bez důvodu)
+
+
+Frontend: Next.js 15 (App Router, TypeScript), React, shadcn/ui, Tailwind CSS
+
+
+Backend: Next.js server actions + (tRPC nebo REST – vyber a zdůvodni v dokumentaci)
+
+
+DB: PostgreSQL + Prisma ORM
+
+
+Auth: NextAuth (OAuth + magic link)
+
+
+Deployment: Vercel (web + API) + Railway/Neon (Postgres)
+
+
+Nástroje: ESLint, Prettier, Jest/Playwright, Dockerfile pro lokální dev
+
+
+Funkční požadavky
+
+
+Life stats & dashboard
+
+
+Čtyři staty: Energy, Focus, Mood, Health (0–100).
+
+
+Denní tick (cron / scheduled job) přepočítává staty podle dokončených tasků, přetížení a flákání.
+
+
+Dashboard: graf statů (30 dní), aktuální hodnoty, badges/achievements.
+
+
+
+
+Questy a tasky
+
+
+Datový model: User, Quest, Task, DailyStat, SimulationLog.
+
+
+Quest = větší cíl (osobní / pracovní).
+
+
+Task = akce s due date, odhadem času, tagy, dopadem na staty (+/-).
+
+
+Kanban board (Backlog / Today / In progress / Done) s drag & drop.
+
+
+Recurring tasks (daily/weekly).
+
+
+
+
+Simulační engine
+
+
+Čistý modul (např. core/simulation.ts) se striktními typy.
+
+
+Input: historie dokončených tasků, aktuální staty, konfigurace uživatele.
+
+
+Output: nové staty + log, proč se změnily (pro debug a vysvětlitelnost).
+
+
+Unit testy pro klíčové scénáře (ideal day, overwork, burnout, nic nedělám).
+
+
+
+
+Lean/CI režim
+
+
+Přepínatelný workspace mode: „Personal“ vs „Work/CI“.
+
+
+V CI modu má Quest pole: business owner, oblast (proces), odhadovaný přínos (savings), typ plýtvání (Muda), priorita.
+
+
+CI overview stránka: tabulka iniciativ + kumulativní savings graf.
+
+
+
+
+UX & dokumentace
+
+
+Moderní, čisté UI (shadcn/ui), dark/light mode, responzivní.
+
+
+Onboarding screen, který vysvětluje staty, questy a CI režim.
+
+
+README.md a docs/TECH_OVERVIEW.md s architekturou, datovým modelem, lokálním/produkčním spuštěním.
+
+
+
+
+Ne-funkční požadavky
+
+
+Čistá struktura repa (app/, core/, components/, lib/, tests/, docs/).
+
+
+Striktní TypeScript, žádný any, konzistentní error handling.
+
+
+Aplikace musí po každém větším kroku buildit a běžet – nenechávej rozbitý stav.
+
+
+Styl práce v Antigravity
+
+
+Vždy začínej plánem (soubor např. docs/PLAN.md) a rozděl úkol do malých kroků, které se dají zkontrolovat.
+
+
+Preferuj implementaci před plánováním donekonečna – plán → implementace → rychlé self‑review.
+
+
+Piš přehledné commit‑like logy změn (v task logu nebo poznámkách).
+</project_spec>
